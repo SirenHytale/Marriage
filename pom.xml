@@ -28,27 +28,32 @@
                         </goals>
                         <configuration>
                             <target>
+                                <!-- Ported off Windows absolute paths 2026-11-01: the test server sits in the workspace, and the client
+                                     folder is under the user's home (UserData/Mods on the Mac, which has no pre-release patchline). -->
                                 <property name="marriage.serverMods"
-                                          value="C:\Users\Froggy\Documents\.HytaleMods\.hytale-server\Server\mods"/>
-                                <property name="marriage.userMods"
-                                          value="C:\Users\Froggy\AppData\Roaming\Hytale\data\pre-release\Mods"/>
+                                          location="${project.basedir}/../.hytale-server/Server/mods"/>
+                                <condition property="marriage.userMods"
+                                           value="${user.home}/Library/Application Support/Hytale/UserData/Mods"
+                                           else="${user.home}/AppData/Roaming/Hytale/data/pre-release/Mods">
+                                    <os family="mac"/>
+                                </condition>
 
                                 <!-- Delete-then-copy: overwriting a jar the live JVM has open
                                      leaves it with stale zip offsets and NoClassDefFoundError on
                                      not-yet-loaded classes. Each destination is finished before
                                      the next is touched. -->
-                                <delete file="${marriage.serverMods}\${project.build.finalName}.jar"
+                                <delete file="${marriage.serverMods}/${project.build.finalName}.jar"
                                         failonerror="false"/>
-                                <available file="${marriage.serverMods}\${project.build.finalName}.jar"
+                                <available file="${marriage.serverMods}/${project.build.finalName}.jar"
                                            property="marriage.serverJarLocked"/>
                                 <fail message="Could not replace ${project.build.finalName}.jar - it is locked. Stop the Hytale server, then build again."
                                       if="marriage.serverJarLocked"/>
                                 <copy file="${project.build.directory}/${project.build.finalName}.jar"
                                       todir="${marriage.serverMods}"/>
 
-                                <delete file="${marriage.userMods}\${project.build.finalName}.jar"
+                                <delete file="${marriage.userMods}/${project.build.finalName}.jar"
                                         failonerror="false"/>
-                                <available file="${marriage.userMods}\${project.build.finalName}.jar"
+                                <available file="${marriage.userMods}/${project.build.finalName}.jar"
                                            property="marriage.userJarLocked"/>
                                 <fail message="Could not replace ${project.build.finalName}.jar in UserData - it is locked. Close the Hytale client, then build again."
                                       if="marriage.userJarLocked"/>
