@@ -1,0 +1,128 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Marriage_HeartChocolates.name",
+    "Description": "server.items.Marriage_HeartChocolates.description"
+  },
+  "Parent": "Template_Food",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Marriage_HeartChocolates.png",
+  "BlockType": {
+    "Material": "Empty",
+    "DrawType": "Model",
+    "CustomModel": "Items/Marriage/Treats/Marriage_HeartChocolates.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/Marriage/Treats/Marriage_HeartChocolates_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "ParticleColor": "#c4607a",
+    "TextureComputedColor": "#B5566E"
+  },
+  "InteractionVars": {
+    "Consume_Charge": {
+      "Interactions": [
+        {
+          "Parent": "Consume_Charge_Food_T1_Inner",
+          "Effects": {
+            "ItemPlayerAnimationsId": "Item",
+            "ItemAnimationId": "ConsumeSide",
+            "Particles": [
+              {
+                "SystemId": "Food_Eat",
+                "Color": "#9b3f58",
+                "TargetNodeName": "Mouth",
+                "TargetEntityPart": "Entity"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "Effect": {
+      "Interactions": [
+        {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "HealthRegen_Buff_T2",
+            "HealthRegen_Buff_T3"
+          ],
+          "Match": "None",
+          "Next": {
+            "Type": "Serial",
+            "Interactions": [
+              {
+                "Type": "ClearEntityEffect",
+                "EntityEffectId": "HealthRegen_Buff_Raw"
+              },
+              {
+                "Type": "ApplyEffect",
+                "EffectId": "HealthRegen_Buff_T1",
+                "TooltipKey": "server.marriage.tooltips.heartChocolates"
+              }
+            ]
+          },
+          "Failed": {
+            "Type": "Simple",
+            "RunTime": 0
+          }
+        },
+        {
+          "Type": "MarriageShareTreat",
+          "EffectId": "HealthRegen_Buff_T1",
+          "BondXp": 2,
+          "Radius": 8
+        }
+      ]
+    }
+  },
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ItemId": "Ingredient_Dough",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Plant_Fruit_Pinkberry",
+        "Quantity": 2
+      },
+      {
+        "ItemId": "Ingredient_Spices",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Cookingbench",
+        "Categories": [
+          "Prepared"
+        ]
+      }
+    ]
+  },
+  "ItemLevel": 11,
+  "MaxStack": 10,
+  "Tags": {
+    "Type": [
+      "Food"
+    ],
+    "Family": [
+      "Marriage"
+    ]
+  },
+  "Scale": 1.5,
+  "IconProperties": {
+    "Scale": 0.75,
+    "Translation": [
+      0,
+      -8
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  }
+}

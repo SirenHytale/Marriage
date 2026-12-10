@@ -21,5 +21,9 @@ public enum BondXpReason {
     /** The couple renewed their vows. */
     RENEWAL,
     /** An admin or another mod set it directly through the API. */
-    EXTERNAL
+    EXTERNAL,
+    /** A treat (Heart Chocolates, Rose Wine) shared with the partner. Added in 2.4.0. */
+    TREAT,
+    /** Time spent riding the same Honeymoon Boat together. Added in 2.4.0. */
+    VOYAGE
 }

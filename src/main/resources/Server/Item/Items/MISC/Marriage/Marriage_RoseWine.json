@@ -1,0 +1,107 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Marriage_RoseWine.name",
+    "Description": "server.items.Marriage_RoseWine.description"
+  },
+  "Parent": "Potion_Template",
+  "Quality": "Uncommon",
+  "Icon": "Icons/ItemsGenerated/Marriage_RoseWine.png",
+  "Recipe": {
+    "TimeSeconds": 3,
+    "KnowledgeRequired": false,
+    "Input": [
+      {
+        "ItemId": "Potion_Empty",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Plant_Petals_Pink",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Plant_Fruit_Pinkberry",
+        "Quantity": 2
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Alchemybench",
+        "Type": "Crafting",
+        "Categories": [
+          "Alchemy_Potions_Misc"
+        ]
+      }
+    ]
+  },
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Root_Secondary_Consume_Potion"
+  },
+  "InteractionVars": {
+    "Effect": {
+      "Interactions": [
+        {
+          "Type": "EffectCondition",
+          "EntityEffectIds": [
+            "FruitVeggie_Buff_T2",
+            "FruitVeggie_Buff_T3"
+          ],
+          "Match": "None",
+          "Next": {
+            "Type": "ApplyEffect",
+            "EffectId": "FruitVeggie_Buff_T1",
+            "TooltipKey": "server.marriage.tooltips.roseWine"
+          },
+          "Failed": {
+            "Type": "Simple",
+            "RunTime": 0
+          }
+        },
+        {
+          "Type": "MarriageShareTreat",
+          "EffectId": "FruitVeggie_Buff_T1",
+          "BondXp": 2,
+          "Radius": 8
+        }
+      ]
+    }
+  },
+  "BlockType": {
+    "CustomModel": "Items/Marriage/Treats/Marriage_RoseWine.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/Marriage/Treats/Marriage_RoseWine_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "BlockParticleSetId": "Glass",
+    "ParticleColor": "#d9607f",
+    "Light": {
+      "Color": "#523"
+    },
+    "TextureComputedColor": "#C98AA0"
+  },
+  "Tags": {
+    "Type": [
+      "Potion"
+    ],
+    "Family": [
+      "Marriage"
+    ]
+  },
+  "ItemLevel": 8,
+  "MaxStack": 10,
+  "Scale": 1.3,
+  "IconProperties": {
+    "Scale": 0.6,
+    "Translation": [
+      0,
+      -12
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  }
+}

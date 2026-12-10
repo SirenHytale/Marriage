@@ -3,8 +3,11 @@ package plugin.siren.Events;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
 import plugin.siren.Systems.MarriageBondOfPainSystem;
+import plugin.siren.Utils.Bond.BondManager;
 import plugin.siren.Utils.Bond.PartnerPositions;
+import plugin.siren.Utils.Bond.VoyageManager;
 import plugin.siren.Utils.EmoteManager;
+import plugin.siren.Utils.Input.MarriageInputActions;
 
 /**
  * Frees the off-entity state a departing player leaves behind.
@@ -29,5 +32,8 @@ public class PlayerDisconnectEventM {
         PartnerPositions.forget(playerRef.getUuid());
         MarriageBondOfPainSystem.forget(playerRef.getUuid());
         EmoteManager.forget(playerRef.getUuid());
+        MarriageInputActions.forget(playerRef.getUuid());
+        VoyageManager.forget(playerRef.getUuid());
+        BondManager.forgetGreeting(playerRef.getUuid());
     }
 }

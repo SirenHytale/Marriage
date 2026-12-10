@@ -266,6 +266,45 @@ items.MarriageLoveLetter.sealed.description = 已封缄。手持它并使用 /ma
 items.MarriageWeddingDress.name = 婚纱
 items.MarriageWeddingDress.description = 一袭白缎长裙，蕾丝长袖，珍珠镶边的心形领口，系着淡粉色腰带。为成婚而裁。
 
+# === Update 8: boat, aisle, treats, hotkeys ===
+
+items.Marriage_HoneymoonBoat.name = 蜜月小船
+items.Marriage_HoneymoonBoat.description = 漆成白色的小木船，饰有玫瑰粉与金色的花边。两个座位，载两颗心；船桨划过，水面飘起花瓣。一同划船能加深羁绊。
+items.Marriage_AisleRunner.name = 花瓣红毯
+items.Marriage_AisleRunner.description = 白色地毯，镶着玫瑰色边。排成一线便是婚礼走道，每一步都会扬起一缕花瓣。
+items.Marriage_HeartChocolates.name = 心形巧克力
+items.Marriage_HeartChocolates.description = 一盒甜蜜的心形巧克力。在伴侣身边食用，对方也会获得同样的效果，羁绊随之增长。
+items.Marriage_RoseWine.name = 玫瑰酒
+items.Marriage_RoseWine.description = 一瓶淡粉色的葡萄酒，杯中浮着一片花瓣。在伴侣身边饮用，对方也会一同受益，羁绊随之增长。
+marriage.tooltips.heartChocolates = <color is="#ffffff">甜蜜回复</color> ({durationClockStyle})
+marriage.tooltips.roseWine = <color is="#ffffff">玫瑰耐力提升</color> ({durationClockStyle})
+marriage.input.disabled = 本服务器已关闭伴侣快捷键。
+marriage.input.menu.name = 婚姻菜单
+marriage.input.menu.description = 打开婚姻菜单，等同于 /marriage。默认未绑定，请在此处选择按键。
+marriage.input.teleport.name = 传送到伴侣身边
+marriage.input.teleport.description = 传送到伴侣身边，检查与冷却同 /marry tp。默认未绑定，请在此处选择按键。
+marriage.input.home.name = 前往共同的家
+marriage.input.home.description = 前往你们共同的家，检查与冷却同 /marry home。默认未绑定，请在此处选择按键。
+marriage.input.kiss.name = 亲吻伴侣
+marriage.input.kiss.description = 亲吻你的伴侣，等同于亲吻表情。默认未绑定，请在此处选择按键。
+marriage.input.hug.name = 拥抱伴侣
+marriage.input.hug.description = 拥抱你的伴侣，等同于拥抱表情。默认未绑定，请在此处选择按键。
+
+# === Update 8: shared treats, voyage, Valentine's Week, admin ===
+marriage.treat.sharedByYou = 你把美味分享给了 {partnerUsername}。
+marriage.treat.sharedWithYou = {username} 与你分享了一份美味。
+marriage.voyage.started = 蜜月航行开始！你们同舟共游的每一分钟，羁绊都在加深。
+marriage.bond.valentines = 情人节周：羁绊经验获取 x{multiplier}。
+marriage.bond.valentines.greeting = 情人节周快乐！直到 2 月 16 日，羁绊经验 x{multiplier}。
+customUI.marriage.marriageui.overview.info.valentinesLabel = 情人节周
+customUI.marriage.marriageui.overview.info.valentinesValue = 羁绊经验 x{multiplier}，持续到 2 月 16 日。
+customUI.marriage.adminui.section.update8 = 快捷键、航行与美味
+customUI.marriage.adminui.section.update8.hint = 伴侣快捷键、蜜月之船航行、情人节周与共享美味。
+customUI.marriage.adminui.field.inputActionsEnabled = 启用伴侣快捷键
+customUI.marriage.adminui.field.voyageBondXpPerMinute = 航行每分钟羁绊经验
+customUI.marriage.adminui.field.valentinesBondMultiplier = 情人节周经验倍率
+customUI.marriage.adminui.field.treatShareCooldownMinutes = 共享美味经验冷却（分钟）
+
 # === updateChecker ===
 
 updateChecker.marriage.release.message = 当前 Marriage 模组版本已过时，最新版本为 v{version}。

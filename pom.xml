@@ -6,7 +6,7 @@
 
     <groupId>plugin.siren</groupId>
     <artifactId>Marriage</artifactId>
-    <version>2.3.0</version>
+    <version>2.4.0</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -28,12 +28,13 @@
                         </goals>
                         <configuration>
                             <target>
-                                <!-- Ported off Windows absolute paths 2026-11-01: the test server sits in the workspace, and the client
-                                     folder is under the user's home (UserData/Mods on the Mac, which has no pre-release patchline). -->
+                                <!-- The test server sits in the workspace; the client folder is under the user's home. While the mod
+                                     targets Hytale 0.8.0-pre, both platforms deploy to the pre-release patchline's Mods folder (moved
+                                     2026-12-09 for 2.4.0); switch both to UserData/Mods when 0.8.0 reaches the release patchline. -->
                                 <property name="marriage.serverMods"
                                           location="${project.basedir}/../.hytale-server/Server/mods"/>
                                 <condition property="marriage.userMods"
-                                           value="${user.home}/Library/Application Support/Hytale/UserData/Mods"
+                                           value="${user.home}/Library/Application Support/Hytale/data/pre-release/Mods"
                                            else="${user.home}/AppData/Roaming/Hytale/data/pre-release/Mods">
                                     <os family="mac"/>
                                 </condition>
@@ -42,6 +43,11 @@
                                      leaves it with stale zip offsets and NoClassDefFoundError on
                                      not-yet-loaded classes. Each destination is finished before
                                      the next is touched. -->
+                                <!-- Sweep superseded Marriage-*.jar versions first (best-effort) so the server never loads two copies. -->
+                                <delete failonerror="false">
+                                    <fileset dir="${marriage.serverMods}" includes="Marriage-*.jar"
+                                             excludes="${project.build.finalName}.jar"/>
+                                </delete>
                                 <delete file="${marriage.serverMods}/${project.build.finalName}.jar"
                                         failonerror="false"/>
                                 <available file="${marriage.serverMods}/${project.build.finalName}.jar"
@@ -51,11 +57,16 @@
                                 <copy file="${project.build.directory}/${project.build.finalName}.jar"
                                       todir="${marriage.serverMods}"/>
 
+                                <!-- Sweep superseded Marriage-*.jar versions first (best-effort) so the server never loads two copies. -->
+                                <delete failonerror="false">
+                                    <fileset dir="${marriage.userMods}" includes="Marriage-*.jar"
+                                             excludes="${project.build.finalName}.jar"/>
+                                </delete>
                                 <delete file="${marriage.userMods}/${project.build.finalName}.jar"
                                         failonerror="false"/>
                                 <available file="${marriage.userMods}/${project.build.finalName}.jar"
                                            property="marriage.userJarLocked"/>
-                                <fail message="Could not replace ${project.build.finalName}.jar in UserData - it is locked. Close the Hytale client, then build again."
+                                <fail message="Could not replace ${project.build.finalName}.jar in the client mods folder - it is locked. Close the Hytale client, then build again."
                                       if="marriage.userJarLocked"/>
                                 <copy file="${project.build.directory}/${project.build.finalName}.jar"
                                       todir="${marriage.userMods}"/>
@@ -82,7 +93,7 @@
         <dependency>
             <groupId>com.hypixel.hytale</groupId>
             <artifactId>Server</artifactId>
-            <version>0.7.0-pre.5.1</version>
+            <version>0.8.0-pre.8</version>
         </dependency>
     </dependencies>
 

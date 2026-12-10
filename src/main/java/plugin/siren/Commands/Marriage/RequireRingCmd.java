@@ -31,7 +31,7 @@ public class RequireRingCmd extends AbstractPlayerCommand {
         boolean requireRing = msgRequireRingArg.get(commandContext);
 
         Marriage.getConfig().get().setRequireRing(requireRing);
-        Marriage.getConfig().save();
+        Marriage.saveConfig();
 
         String playerTranslationId = "";
         String consoleTranslationId = "";

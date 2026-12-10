@@ -300,6 +300,16 @@ public class MarriageAdminUIPage extends InteractiveCustomUIPage<MarriageAdminUI
                 Field.number("emoteCooldownSeconds", LANG + "field.emoteCooldownSeconds", "Emote-Cooldown-Seconds",
                         config::getEmoteCooldownSeconds, value -> config.setEmoteCooldownSeconds((int) value)))));
 
+        sections.add(new Section("update8", LANG + "section.update8", LANG + "section.update8.hint", List.of(
+                Field.toggle("inputActionsEnabled", LANG + "field.inputActionsEnabled", "Input-Actions-Enabled",
+                        config::ifInputActionsEnabled, config::setInputActionsEnabled),
+                Field.number("voyageBondXpPerMinute", LANG + "field.voyageBondXpPerMinute", "Voyage-Bond-Xp-Per-Minute",
+                        config::getVoyageBondXpPerMinute, config::setVoyageBondXpPerMinute),
+                Field.number("valentinesBondMultiplier", LANG + "field.valentinesBondMultiplier", "Valentines-Bond-Multiplier",
+                        config::getValentinesBondMultiplier, config::setValentinesBondMultiplier),
+                Field.number("treatShareCooldownMinutes", LANG + "field.treatShareCooldownMinutes", "Treat-Share-Cooldown-Minutes",
+                        config::getTreatShareCooldownMinutes, config::setTreatShareCooldownMinutes))));
+
         sections.add(new Section("respawn", LANG + "section.respawn", LANG + "section.respawn.hint", List.of(
                 Field.toggle("respawnAtPartnerEnabled", LANG + "field.respawnAtPartnerEnabled", "Enable-Respawn-At-Partner",
                         config::ifRespawnAtPartnerEnabled, config::setRespawnAtPartnerEnabled),
@@ -420,7 +430,7 @@ public class MarriageAdminUIPage extends InteractiveCustomUIPage<MarriageAdminUI
             return;
         }
 
-        Marriage.getConfig().save();
+        Marriage.saveConfig();
         this.lastStatus = LANG + "status.saved";
         Marriage.LOGGER.atInfo().log(this.playerRef.getUsername()
                 + " changed " + applied + " Marriage config value(s) from the admin menu.");

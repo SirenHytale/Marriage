@@ -1,0 +1,9 @@
+{"kind": "item", "slug": "heart-chocolates",
+ "subject": "Marriage_HeartChocolates: a couple's treat (health regen, shared with a spouse within 8 blocks). Held in hand and eaten like vanilla food; must read as 'a box of Valentine chocolates' at 64 px.",
+ "must": ["heart-shaped or heart-marked box", "a ribbon", "Marriage palette: rose, pink, gold, chocolate brown", "vanilla food scale (Pie / Cheese ~10-30 units, Scale 1.2-2)"],
+ "refs": [],
+ "directions": [
+   {"name": "closed-heart-box", "brief": "A closed heart box built as a staircase of boxes, red, a slightly larger lid slab, a pink ribbon cross and a bow on top."},
+   {"name": "open-heart-box", "brief": "The heart box open: the lid leans behind, a tray of ten chocolates (dark and milk cubes) in front, a pink ribbon band."},
+   {"name": "square-gift-box", "brief": "A cream square box with a red lid, a pink heart inlay on the lid and a gold ribbon cross."},
+   {"name": "heart-tin", "brief": "A gold heart tin with a red lid and three chocolates stacked beside it."}]}

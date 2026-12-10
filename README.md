@@ -24,6 +24,11 @@ Version 2.1.0
 *   <span style="color: #eccafa;"><span style="color: #b96ad9;"><strong>Partner PvP protection</strong></span> and <span style="color: #b96ad9;"><strong>partner regeneration</strong></span>, both configurable.</span>
 *   <span style="color: #eccafa;">Full <span style="color: #b96ad9;"><strong>admin tooling</strong></span>: force marry, force divorce and force info (offline players included), plus an in-game config editor.</span>
 *   <span style="color: #eccafa;">A <span style="color: #b96ad9;"><strong>public API</strong></span> (MarriageAPI) with lookups, bond reads, cancellable events, and admin operations for other mods.</span>
+*   <span style="color: #eccafa;">The <span style="color: #b96ad9;"><strong>Honeymoon Boat</strong></span> - a two-seat wedding rowboat that leaves rose petals in its wake. Sail it together and your bond grows every minute.</span>
+*   <span style="color: #eccafa;"><span style="color: #b96ad9;"><strong>Partner hotkeys</strong></span> in Settings &gt; Controls: open the menu, teleport to your partner, go home, kiss and hug - unbound until you choose keys.</span>
+*   <span style="color: #eccafa;"><span style="color: #b96ad9;"><strong>Treats to share</strong></span> - Heart Chocolates and Rose Wine show their effects in the tooltip, and a spouse within 8 blocks gets the same effect.</span>
+*   <span style="color: #eccafa;">A <span style="color: #b96ad9;"><strong>petal wedding aisle</strong></span> - Aisle Runners puff up rose petals with every step.</span>
+*   <span style="color: #eccafa;"><span style="color: #b96ad9;"><strong>Valentine's Week</strong></span> - Honeymoon Boats wear hearts and roses (February 7 to 21), and couples earn bonus bond XP (February 10 to 16).</span>
 *   <span style="color: #eccafa;">Over 100 config values, permissions, and English + Chinese localization.</span>
 
 <span style="color: #843fa1;">===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===</span>
@@ -94,6 +99,7 @@ Version 2.1.0
 | <span style="color: #eccafa;">The Perks</span> |<span style="color: #eccafa;">Each of the seven has its own "Enable-<em>" switch and a "</em>-Bond-Level" - set a level to 0 to hand that perk out on the wedding day.</span>                                        |
 | <span style="color: #eccafa;">Channel, Letters, Plate &amp; Records</span> |<span style="color: #eccafa;">"Enable-Couple-Channel", "Enable-Love-Letters", "Love-Letter-Max-Length", "Enable-Partner-Hud", "Partner-Hud-Range-Blocks", "Enable-Records".</span>                                   |
 | <span style="color: #eccafa;">Emotes</span> |<span style="color: #eccafa;">"Enable-Emotes", range, broadcast radius, cooldown, and the particle and sound for each emote.</span>                                                                                  |
+| <span style="color: #eccafa;">Update 8</span> |<span style="color: #eccafa;">"Input-Actions-Enabled", "Voyage-Bond-Xp-Per-Minute" (0 turns the voyage off), "Valentines-Bond-Multiplier" (1 turns it off), "Treat-Share-Cooldown-Minutes".</span> |
 
 <span style="color: #843fa1;">===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===</span>
 

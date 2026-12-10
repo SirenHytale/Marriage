@@ -1,0 +1,11 @@
+{
+  "Particles": {
+    "Walk": "Marriage_Petal_Step",
+    "Run": "Marriage_Petal_Step",
+    "Sprint": "Marriage_Petal_Step",
+    "SoftLand": "Marriage_Petal_Land",
+    "HardLand": "Marriage_Petal_Land",
+    "Hit": "Marriage_Petal_Step",
+    "Break": "Marriage_Petal_Land"
+  }
+}

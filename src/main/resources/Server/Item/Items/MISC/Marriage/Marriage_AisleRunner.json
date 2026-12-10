@@ -1,0 +1,101 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Marriage_AisleRunner.name",
+    "Description": "server.items.Marriage_AisleRunner.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Marriage_AisleRunner.png",
+  "Categories": [
+    "Furniture.Furniture"
+  ],
+  "Quality": "Uncommon",
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": "Block_Secondary"
+  },
+  "Recipe": {
+    "TimeSeconds": 1,
+    "OutputQuantity": 4,
+    "Input": [
+      {
+        "ItemId": "Cloth_Block_Wool_White",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Plant_Petals_Pink",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Type": "Crafting",
+        "Id": "Furniture_Bench",
+        "Categories": [
+          "Furniture_Textiles"
+        ]
+      }
+    ]
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "HitboxType": "Block_Flat",
+    "CustomModel": "Blocks/Marriage/Marriage_AisleRunner.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Blocks/Marriage/Marriage_AisleRunner_Texture.png",
+        "Weight": 2
+      },
+      {
+        "Texture": "Blocks/Marriage/Marriage_AisleRunner_Texture_2.png",
+        "Weight": 1
+      },
+      {
+        "Texture": "Blocks/Marriage/Marriage_AisleRunner_Texture_3.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Stone",
+    "Flags": {},
+    "PlacementSettings": {
+      "AllowBreakReplace": true
+    },
+    "Gathering": {
+      "Soft": {
+        "IsWeaponBreakable": false
+      }
+    },
+    "Support": {
+      "Down": [
+        {
+          "FaceType": "Full"
+        }
+      ]
+    },
+    "BlockParticleSetId": "Marriage_Petals",
+    "ParticleColor": "#f4a9c0",
+    "BlockSoundSetId": "Cloth",
+    "PhysicalMaterialId": "Wool",
+    "TextureComputedColor": "#F2E6EA",
+    "VariantRotation": "NESW"
+  },
+  "PlayerAnimationsId": "Item",
+  "IconProperties": {
+    "Scale": 0.58,
+    "Translation": [
+      0,
+      -3.5
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "ItemSoundSetId": "ISS_Items_Cloth",
+  "Tags": {
+    "Family": [
+      "Marriage"
+    ]
+  }
+}

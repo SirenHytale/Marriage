@@ -25,7 +25,7 @@ public class MarriageUpdateChecker {
     // volatile: written by whichever thread ran the last fetch, read on world threads at join
     private static volatile java.util.List<String> latestVersions;
 
-    /** Blocking HTTP - never call from a world thread or HytaleServer.SCHEDULED_EXECUTOR itself. */
+    /** Blocking HTTP - never call from a world thread or the ModScheduler timer itself. */
     public static java.util.List<String> getVersionStrings(){
         try{
             URL url = URI.create("https://api.mermaids.dev/versions/marriage/release/").toURL();

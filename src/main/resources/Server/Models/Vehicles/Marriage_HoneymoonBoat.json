@@ -1,0 +1,47 @@
+{
+  "$Comment": "The Honeymoon Boat: the vanilla Boat model asset (animations, hitbox, both seats inherited) in a wedding livery. The oars splash rose petals on water. Speed is fixed by the client.",
+  "Parent": "Boat",
+  "Texture": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Texture.png",
+  "Light": {
+    "Color": "#FF9AAE",
+    "Radius": 3
+  },
+  "BlockCollisionEffects": [
+    {
+      "TargetNodeName": "Oar_Paddle_Left--C2",
+      "Radius": 0.1,
+      "Rules": [
+        {
+          "Contact": "Fluid",
+          "ParticleSystemId": "Marriage_Petal_Splash",
+          "SoundEventId": "SFX_Boat_Paddle"
+        }
+      ]
+    },
+    {
+      "TargetNodeName": "Oar_Paddle_Right--C2",
+      "Radius": 0.1,
+      "Rules": [
+        {
+          "Contact": "Fluid",
+          "ParticleSystemId": "Marriage_Petal_Splash",
+          "SoundEventId": "SFX_Boat_Paddle"
+        }
+      ]
+    }
+  ],
+  "ConditionalAttachments": {
+    "Valentine_Garland": {
+      "Conditions": [
+        { "Type": "Seasonal", "Start": "02-07", "End": "02-21" }
+      ],
+      "Attachments": {
+        "Valentine_Garland": {
+          "Model": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Valentine.blockymodel",
+          "Texture": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Valentine_Texture.png",
+          "Weight": 1
+        }
+      }
+    }
+  }
+}

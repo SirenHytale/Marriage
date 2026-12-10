@@ -599,7 +599,7 @@ public final class MarriageManager {
             return -1;
         }
 
-        int oldLevel = BondManager.applyXp(record, amount);
+        int oldLevel = BondManager.applyXp(record, amount, reason);
         persist();
         BondManager.announceLevelChange(record, oldLevel, reason);
 
@@ -679,7 +679,7 @@ public final class MarriageManager {
             }
         }
 
-        int oldLevel = BondManager.applyXp(record, xp);
+        int oldLevel = BondManager.applyXp(record, xp, reason);
         clampToDecayFloor(record, config, xp);
         persist();
         BondManager.announceLevelChange(record, oldLevel, reason);
@@ -812,7 +812,7 @@ public final class MarriageManager {
             record.setRingTier(heldTier);
         }
 
-        int oldLevel = BondManager.applyXp(record, config.getRenewBondXp());
+        int oldLevel = BondManager.applyXp(record, config.getRenewBondXp(), BondXpReason.RENEWAL);
         persist();
         BondManager.announceLevelChange(record, oldLevel, BondXpReason.RENEWAL);
         return RenewResult.RENEWED;
@@ -913,6 +913,12 @@ public final class MarriageManager {
             BY_PLAYER.remove(partner);
             DIVORCE_CONFIRM.remove(partner);
             PENDING_DIVORCE_SYNC.add(partner);
+        }
+
+        // A couple who divorce mid-voyage must not leave a voyage behind that a remarriage would resume.
+        plugin.siren.Utils.Bond.VoyageManager.forget(initiator);
+        if(partner != null){
+            plugin.siren.Utils.Bond.VoyageManager.forget(partner);
         }
 
         if(dataFile != null){

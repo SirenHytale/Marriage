@@ -1,0 +1,9 @@
+{"kind": "cosmetic", "slug": "honeymoon-boat-valentine",
+ "subject": "A seasonal attachment for the Honeymoon Boat (ConditionalAttachments, 02-07 to 02-21): decorations dressed onto the vanilla boat geometry, bound to its Base node so they bob with the hull.",
+ "must": ["heart garland along the bow / rails and a few roses (owner brief)", "rose / pink / leaf green / gold on top of the white-and-rose livery", "nothing in the oars' sweep (oarlocks at z 2-20 on both rails)", "few big shapes: rope swags, heart cards, rose clusters"],
+ "refs": ["/Users/froggy/Documents/HytaleModDevelopment/Marriage/Blockbench/HoneymoonBoat/_review/boat_0_bowq.png"],
+ "directions": [
+   {"name": "heart-bunting", "brief": "Rope swags hung post to post below the gunwale, small heart cards dangling from them, a big heart on the bow post, a rose on each post top."},
+   {"name": "rose-vine", "brief": "A leafy green garland draped along the gunwales with roses set into it every few blocks, a small heart on the bow post."},
+   {"name": "heart-arch", "brief": "A wedding arch of leaves and hearts springing from the two bow-side posts over the bow, a big heart at its crown, roses at its feet."},
+   {"name": "streamers", "brief": "A heart pennant flying from a staff on the bow post, rose ribbon streamers trailing from the stern posts, roses on the posts."}]}

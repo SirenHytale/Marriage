@@ -1,9 +1,9 @@
 package plugin.siren.Events;
 
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.world.events.AllWorldsLoadedEvent;
 import plugin.siren.Compatibility.CultivationBridge;
 import plugin.siren.Utils.MarriageUpdateChecker;
+import plugin.siren.Utils.ModScheduler;
 
 import plugin.siren.Marriage;
 
@@ -26,8 +26,9 @@ public class AllWorldsLoadedEventM {
         Runnable updateCheckRunnable = new Runnable() {
             @Override
             public void run() {
-                // SCHEDULED_EXECUTOR is one thread shared by the whole server, so the
-                // blocking HTTP goes to the common pool and the timer only hands off.
+                // The timer is one thread (ModScheduler, Marriage's own since Server API 0.8
+                // removed SCHEDULED_EXECUTOR), so the blocking HTTP goes to the common pool
+                // and the timer only hands off.
                 CompletableFuture.runAsync(() -> {
                     try{
                         MarriageUpdateChecker.sendUpdateMessage(true);
@@ -38,6 +39,6 @@ public class AllWorldsLoadedEventM {
             }
         };
 
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(updateCheckRunnable, 3, 60*60, TimeUnit.SECONDS);
+        ModScheduler.scheduleAtFixedRate(updateCheckRunnable, 3, 60*60, TimeUnit.SECONDS);
     }
 }

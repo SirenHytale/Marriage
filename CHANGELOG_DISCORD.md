@@ -1,3 +1,36 @@
+# Marriage Discord Changelog - v2.4.0
+
+Discord chat markdown doesn't support inline colors (that's a CurseForge-only HTML trick), so this uses Discord's native heading/bullet formatting with single-asterisk emphasis. Copy-paste the block below directly into Discord as one message (1,592 characters, under the 2,000 cap). The full details are in `CHANGELOG.md`, which the message points to.
+
+Before posting: replace `???????` in the link with the CurseForge file id once the file is uploaded.
+
+---
+
+## 💍 Marriage v2.4.0 - Update 8: Honeymoon Boat, Hotkeys & Valentine's Week
+
+Marriage is ready for Update 8 - and it brings the update's boats, Controls keys and tooltips to married life.
+
+⛵ *Honeymoon Boat* - a white-and-rose two-seater with a heart on the bow and petals in its wake. Sail it together with your spouse and your bond grows every minute you're on the move.
+⌨️ *Partner Hotkeys* - open the menu, teleport to your partner, go home, kiss or hug, all from keys you pick in Settings > Controls.
+🍫 *Treats to Share* - Heart Chocolates and Rose Wine show their effects in the tooltip. Enjoy one near your spouse and they get it too, plus a little bond XP.
+🌸 *Petal Wedding Aisle* - lay Aisle Runners end to end and rose petals puff up with every step.
+💝 *Valentine's Week* - Honeymoon Boats wear hearts and roses Feb 7-21, and couples earn 1.5x bond XP Feb 10-16.
+🛠️ *Fix* - a brand-new server's first start could leave a broken Marriage.json behind. Not anymore.
+
+🔧 *Compatibility*
+- Updated for *Hytale Server 0.8.0-pre.8* (Update 8). This release no longer runs on Update 7 servers - stay on *v2.3.0* if yours hasn't updated yet.
+- Back up your worlds first: a world saved on the pre-release isn't guaranteed to open on Update 7 again.
+- Straight drop-in from 2.3.0 - your config and every marriage carry over.
+
+📜 Full changelog (recipes, config options and more) on CurseForge:
+<https://www.curseforge.com/hytale/mods/marriage/files/???????>
+
+💜 Marriage is free and always will be. If you'd like to support it, my store is at <https://sirenhytale.com/store/>
+
+@Marriage Changelog
+
+---
+
 # Marriage Discord Changelog - v2.2.0
 
 Discord chat markdown doesn't support inline colors (that's a CurseForge-only HTML trick), so this uses Discord's native bold/heading/bullet formatting instead. Copy-paste the block below directly into Discord.

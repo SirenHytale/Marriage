@@ -16,6 +16,7 @@ import plugin.siren.Utils.Registry.PendingDelivery;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import java.awt.Color;
+import java.time.MonthDay;
 import java.util.UUID;
 
 /**
@@ -131,8 +132,17 @@ public final class BondManager {
      * @return the level before the change, so the caller can tell up from down.
      */
     public static int applyXp(@Nonnull MarriageRecord record, double amount){
+        return applyXp(record, amount, BondXpReason.EXTERNAL);
+    }
+
+    /**
+     * The single place bond XP is applied. The reason decides whether the
+     * Valentine's Week multiplier joins the ring and honeymoon ones: it never
+     * touches {@code DECAY} or {@code EXTERNAL}.
+     */
+    public static int applyXp(@Nonnull MarriageRecord record, double amount, @Nonnull BondXpReason reason){
         int before = record.getBondLevel();
-        record.setBondXp(record.getBondXp() + scaleByRing(record, amount));
+        record.setBondXp(record.getBondXp() + scaleByRing(record, amount, reason));
         record.setBondLevel(levelForXp(record.getBondXp()));
         return before;
     }
@@ -144,7 +154,7 @@ public final class BondManager {
      * faster, not make neglect cost more. Multiplying a negative by 1.5 would have
      * punished the couple who paid the most for their ring.</p>
      */
-    private static double scaleByRing(@Nonnull MarriageRecord record, double amount){
+    private static double scaleByRing(@Nonnull MarriageRecord record, double amount, @Nonnull BondXpReason reason){
         if(amount <= 0.0){
             return amount;
         }
@@ -155,7 +165,52 @@ public final class BondManager {
         if(isHoneymoon(record)){
             scaled *= Marriage.getConfig().get().getHoneymoonXpMultiplier();
         }
+        if(reason != BondXpReason.DECAY && reason != BondXpReason.EXTERNAL){
+            scaled *= valentinesMultiplier();
+        }
         return scaled;
+    }
+
+    // === valentine's week ===
+
+    /** First and last day of Valentine's Week, inclusive, as month-day. */
+    private static final MonthDay VALENTINES_START = MonthDay.of(2, 10);
+    private static final MonthDay VALENTINES_END = MonthDay.of(2, 16);
+
+    /** Whether the server's local date is inside Valentine's Week (February 10 to 16). */
+    public static boolean isValentinesWeek(){
+        // UTC, the same clock the engine's Seasonal model attachments use, so the XP week and the boat's
+        // Valentine garland turn over together.
+        MonthDay today = MonthDay.now(java.time.ZoneOffset.UTC);
+        return !today.isBefore(VALENTINES_START) && !today.isAfter(VALENTINES_END);
+    }
+
+    /** The multiplier in force right now: the configured one during Valentine's Week, otherwise 1. */
+    public static double valentinesMultiplier(){
+        return isValentinesWeek() ? Marriage.getConfig().get().getValentinesBondMultiplier() : 1.0;
+    }
+
+    /** Players already greeted this login (cleared on disconnect). */
+    private static final java.util.Set<UUID> GREETED = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * One line to a married player on login during Valentine's Week, once per login. Silent when the
+     * multiplier is off (1) or it is not the week.
+     */
+    public static void greetValentines(@Nonnull PlayerRef playerRef, @Nullable MarriageRecord record){
+        if(record == null || !Marriage.getConfig().get().ifBondEnabled() || valentinesMultiplier() <= 1.0){
+            return;
+        }
+        if(!GREETED.add(playerRef.getUuid())){
+            return;
+        }
+        playerRef.sendMessage(Message.translation(LANG + "valentines.greeting")
+                .param("multiplier", String.valueOf(Math.round(valentinesMultiplier() * 100.0) / 100.0))
+                .color(Color.PINK));
+    }
+
+    public static void forgetGreeting(@Nonnull UUID player){
+        GREETED.remove(player);
     }
 
     // === honeymoon ===
@@ -275,7 +330,7 @@ public final class BondManager {
 
         for(int index = awarded; index < earned; index++){
             int days = ANNIVERSARY_DAYS[index];
-            int oldLevel = applyXp(record, config.getAnniversaryBondXp());
+            int oldLevel = applyXp(record, config.getAnniversaryBondXp(), BondXpReason.ANNIVERSARY);
 
             Message toCouple = Message.translation(LANG + "anniversary")
                     .param("days", String.valueOf(days))

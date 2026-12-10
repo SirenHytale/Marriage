@@ -1,6 +1,5 @@
 package plugin.siren.Utils;
 
-import com.hypixel.hytale.server.core.HytaleServer;
 import com.hypixel.hytale.server.core.universe.Universe;
 
 import java.io.IOException;
@@ -15,6 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.StringJoiner;
 import java.util.UUID;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
 /*
@@ -44,6 +44,7 @@ public class HStats {
     private final String modUUID;
     private final String modVersion;
     private final String serverUUID;
+    private volatile ScheduledFuture<?> future;
 
     /**
      * Initializes HStats for your mod.
@@ -62,9 +63,23 @@ public class HStats {
             return; // Metrics disabled by server owner
         }
 
-        logMetrics();
-        addModToServer();
-        HytaleServer.SCHEDULED_EXECUTOR.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
+        // Local change (mod owner, as in Mermaids): Server API 0.8 removed HytaleServer.SCHEDULED_EXECUTOR, and
+        // touching it now shuts the server down. Everything runs on the mod's own scheduler thread instead, and the
+        // first two requests no longer block the plugin constructor (they ran on the boot thread before).
+        ModScheduler.execute(() -> {
+            logMetrics();
+            addModToServer();
+        });
+        this.future = ModScheduler.scheduleAtFixedRate(this::logMetrics, 5, 5, TimeUnit.MINUTES);
+    }
+
+    /** Cancels the periodic metrics task. */
+    public void close() {
+        ScheduledFuture<?> f = this.future;
+        if (f != null) {
+            f.cancel(false);
+            this.future = null;
+        }
     }
 
     public HStats(String modUUID) {
@@ -123,6 +138,8 @@ public class HStats {
             HttpURLConnection http = (HttpURLConnection) url.openConnection();
 
             http.setRequestMethod("POST");
+            http.setConnectTimeout(10_000);
+            http.setReadTimeout(10_000);
             http.setDoOutput(true);
             http.setRequestProperty("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
 

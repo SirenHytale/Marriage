@@ -10,6 +10,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import plugin.siren.Marriage;
 import plugin.siren.Systems.MarriageComponent;
 import plugin.siren.Systems.MarriageSettingsComponent;
+import plugin.siren.Utils.Bond.BondManager;
 import plugin.siren.Utils.HopeChestManager;
 import plugin.siren.Utils.MarriageUpdateChecker;
 import plugin.siren.Utils.Registry.MarriageManager;
@@ -45,6 +46,8 @@ public class PlayerReadyEventM {
                 // the Hope Chest. Must run after the reconcile, which is what may
                 // have just told them the marriage ended.
                 HopeChestManager.deliverPending(store, ref, playerRef);
+
+                BondManager.greetValentines(playerRef, MarriageManager.getRecord(playerRef.getUuid()));
             }
 
             if (validPlayerRef) {

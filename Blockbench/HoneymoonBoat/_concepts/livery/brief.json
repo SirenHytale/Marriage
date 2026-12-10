@@ -1,0 +1,9 @@
+{"kind": "item", "slug": "honeymoon-boat-livery",
+ "subject": "Marriage's Honeymoon Boat: the vanilla rowing boat (geometry untouched, Parent Boat) in a wedding livery. A couple rows it together; it must read as 'the wedding boat' at icon size and from across a lake.",
+ "must": ["vanilla Boat.blockymodel geometry and UVs, texture swap only", "white-painted hull with the plank grain kept under the paint", "rose-pink trim, gold accents, a heart on the bow", "oars stay wood", "rivets become gold"],
+ "refs": ["/Users/froggy/Documents/HytaleModDevelopment/Cultivation/Blockbench/Items/SpiritBoat/_review/boat_0_q.png"],
+ "directions": [
+   {"name": "rose-waterline", "brief": "Two-tone: white topsides, a rose lower hull under a 1-texel gold pinstripe, gold gunwale, gold-lined rose heart on each bow panel."},
+   {"name": "rose-gunwale", "brief": "White hull with a broad rose gunwale band and rose rail tops, a gold pinstripe under the band, gold post caps with rose bosses, gold-lined heart on each bow panel."},
+   {"name": "heart-row", "brief": "White hull, rose rails, a row of five small rose hearts along each side plank, a big gold-lined heart on the bow."},
+   {"name": "ribbon-swag", "brief": "White hull, gold gunwale, a rose ribbon hanging in two swags along each side with bow knots at the tie points, a gold-framed heart medallion on the bow."}]}

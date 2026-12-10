@@ -55,6 +55,12 @@ public class BondCmd extends AbstractPlayerCommand {
                     .color(Color.PINK));
         }
 
+        if(Marriage.getConfig().get().ifBondEnabled() && BondManager.valentinesMultiplier() > 1.0){
+            playerRef.sendMessage(Message.translation("server.marriage.bond.valentines")
+                    .param("multiplier", String.valueOf(Math.round(BondManager.valentinesMultiplier() * 100.0) / 100.0))
+                    .color(Color.PINK));
+        }
+
         playerRef.sendMessage(Message.translation("server.marriage.bond.together")
                 .param("duration", MarriageUtil.formatDuration(record.getTogetherMinutes() * 60_000L)));
 

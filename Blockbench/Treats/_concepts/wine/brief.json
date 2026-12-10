@@ -1,0 +1,9 @@
+{"kind": "item", "slug": "rose-wine",
+ "subject": "Marriage_RoseWine: a bottle of rose wine (a stamina/speed effect, shared with a spouse within 8 blocks). Held and drunk like a vanilla potion; must read as 'wine for two' at 64 px.",
+ "must": ["rose-colored wine in glass", "a cork", "a ribbon", "vanilla potion scale (Potion ~15 units tall, Scale 2)"],
+ "refs": [],
+ "directions": [
+   {"name": "slim-bottle", "brief": "A tall slim rose bottle: body, shoulder, long neck, cork, a red ribbon bow at the neck, a cream label."},
+   {"name": "potion-flask", "brief": "The vanilla potion's squat flask, pale glass with rose wine inside, cork and ribbon."},
+   {"name": "wicker-sleeve", "brief": "A rose bottle sitting in a wicker sleeve, cork, ribbon at the neck."},
+   {"name": "foil-and-heart", "brief": "A dark rose bottle with a gold foil capsule and a big heart label."}]}

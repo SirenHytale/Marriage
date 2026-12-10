@@ -17,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import org.joml.Vector3dc;
 import plugin.siren.Marriage;
 import plugin.siren.Utils.Bond.PartnerPositions;
+import plugin.siren.Utils.Bond.VoyageManager;
 import plugin.siren.Utils.Registry.MarriageManager;
 import plugin.siren.Utils.Registry.MarriageRecord;
 import plugin.siren.Utils.UI.PartnerHud;
@@ -107,6 +108,9 @@ public class MarriagePresenceSystem extends DelayedEntitySystem<EntityStore> {
         Ref<EntityStore> partnerRef = reachablePartner(store, record, uuid);
 
         refreshPartnerHud(store, ref, commandBuffer, playerRef, record, uuid, position, partnerRef);
+
+        // Honeymoon Voyage: cheap when not riding (one component read), so it runs every presence tick.
+        VoyageManager.tick(commandBuffer, ref, partnerRef, playerRef, record);
 
         // The bond only needs looking at once a minute. Gating here rather than
         // registering a second, slower system keeps the "am I married / where is my

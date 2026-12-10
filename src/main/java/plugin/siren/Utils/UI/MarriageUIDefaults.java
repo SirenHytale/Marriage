@@ -367,6 +367,12 @@ public final class MarriageUIDefaults {
                             .param("minutes", String.valueOf(BondManager.honeymoonMinutesLeft(record))));
         }
 
+        if (record != null && Marriage.getConfig().get().ifBondEnabled() && BondManager.valentinesMultiplier() > 1.0) {
+            index = appendInfoRowMessage(commandBuilder, index, LANG + "overview.info.valentinesLabel",
+                    Message.translation(LANG + "overview.info.valentinesValue")
+                            .param("multiplier", formatMultiplier((float) BondManager.valentinesMultiplier())));
+        }
+
         if (record != null && record.isDivorcePending()) {
             long seconds = MarriageManager.getDivorceRemainingSeconds(record);
             index = appendInfoRowMessage(commandBuilder, index, LANG + "overview.info.divorceLabel",

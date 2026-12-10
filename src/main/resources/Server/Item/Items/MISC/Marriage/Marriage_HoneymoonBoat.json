@@ -1,0 +1,123 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.Marriage_HoneymoonBoat.name",
+    "Description": "server.items.Marriage_HoneymoonBoat.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Marriage_HoneymoonBoat.png",
+  "Quality": "Rare",
+  "Model": "Items/Vehicles/Boat_Held.blockymodel",
+  "Texture": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Held_Texture.png",
+  "Categories": [
+    "Furniture.Benches"
+  ],
+  "Recipe": {
+    "TimeSeconds": 3,
+    "Input": [
+      {
+        "ItemId": "Vehicle_Wood_Boat",
+        "Quantity": 1
+      },
+      {
+        "ItemId": "Cloth_Block_Wool_White",
+        "Quantity": 4
+      },
+      {
+        "ItemId": "Ingredient_Bar_Gold",
+        "Quantity": 1
+      }
+    ],
+    "BenchRequirement": [
+      {
+        "Id": "Workbench",
+        "Type": "Crafting",
+        "Categories": [
+          "Workbench_Tinkering"
+        ]
+      }
+    ]
+  },
+  "BlockType": {
+    "Material": "Solid",
+    "DrawType": "Model",
+    "Opacity": "Transparent",
+    "CustomModel": "Items/Vehicles/Boat.blockymodel",
+    "CustomModelTexture": [
+      {
+        "Texture": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Texture.png",
+        "Weight": 1
+      }
+    ],
+    "Group": "Wood",
+    "HitboxType": "Boat",
+    "VariantRotation": "NESW",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods"
+      }
+    },
+    "BlockParticleSetId": "Wood",
+    "ParticleColor": "#f0a6bb",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "PlacementSettings": {
+      "BlockPreviewVisibility": "AlwaysHidden"
+    },
+    "TextureComputedColor": "#E8C9CF"
+  },
+  "PlayerAnimationsId": "Block",
+  "IconProperties": {
+    "Scale": 0.315,
+    "Translation": [
+      -1.21,
+      -9.61
+    ],
+    "Rotation": [
+      22.5,
+      45,
+      22.5
+    ]
+  },
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "Tags": {
+    "Family": [
+      "Marriage"
+    ]
+  },
+  "MaxStack": 1,
+  "Interactions": {
+    "Primary": "Block_Primary",
+    "Secondary": {
+      "Tags": {
+        "Type": [
+          "Boat"
+        ]
+      },
+      "Interactions": [
+        {
+          "Type": "SpawnBoat",
+          "Model": "Marriage_HoneymoonBoat",
+          "Next": {
+            "Type": "ModifyInventory",
+            "RequiredGameMode": "Adventure",
+            "AdjustHeldItemQuantity": -1
+          },
+          "ModelInteractions": {
+            "Use": {
+              "Interactions": [
+                {
+                  "Type": "Mount",
+                  "AnchorNodeNames": [
+                    "Mount-Attachment",
+                    "Mount2-Attachment"
+                  ],
+                  "MovementControllerType": "Boat"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -138,6 +138,10 @@ public class MarriageConfig {
     private static final String DESC_EMOTE_HUG_SOUND = "Sound event played by /marry hug. Blank for none; an unknown id is skipped.";
     private static final String DESC_EMOTE_KISS_SOUND = "Sound event played by /marry kiss. Blank for none; an unknown id is skipped.";
     private static final String DESC_EMOTE_DANCE_SOUND = "Sound event played by /marry dance. Blank for none; an unknown id is skipped.";
+    private static final String DESC_INPUT_ACTIONS = "Master switch for the partner hotkeys (Settings > Controls): marriage menu, teleport to partner, travel home, kiss and hug. Each key runs exactly what its command does.";
+    private static final String DESC_VOYAGE_XP = "Bond XP per minute while both partners ride the SAME Honeymoon Boat and it travels at least 16 blocks that minute (a parked boat earns nothing). 0 to 100; 0 turns the Honeymoon Voyage off.";
+    private static final String DESC_VALENTINES_MULTIPLIER = "Bond XP multiplier for Valentine's Week (February 10 to 16, UTC). Applies to gains only, never decay or API grants. 1 turns it off (max 10).";
+    private static final String DESC_TREAT_COOLDOWN = "Minutes between shared-treat bond XP awards per couple. The treat's effect is still shared inside the cooldown; only the XP waits.";
 
     public static final BuilderCodec<MarriageConfig> CODEC = BuilderCodec.builder(MarriageConfig.class, MarriageConfig::new)
             .append(new KeyedCodec<String>("Config-Information", Codec.STRING),
@@ -1102,6 +1106,33 @@ public class MarriageConfig {
             .append(new KeyedCodec<String>("Description-Emote-Dance-Sound", Codec.STRING),
                     (config, value) -> config.EmoteDanceSoundDesc = value, (config) -> config.EmoteDanceSoundDesc)
             .add()
+            .append(new KeyedCodec<String>("                              ", Codec.STRING),
+                    (config, value) -> config.Space = value, (config) -> " ")
+            .add()
+            .append(new KeyedCodec<Boolean>("Input-Actions-Enabled", Codec.BOOLEAN),
+                    (config, value) -> config.InputActionsEnabled = value, (config) -> config.InputActionsEnabled)
+            .add()
+            .append(new KeyedCodec<String>("Description-Input-Actions-Enabled", Codec.STRING),
+                    (config, value) -> config.InputActionsDesc = value, (config) -> config.InputActionsDesc)
+            .add()
+            .append(new KeyedCodec<Double>("Voyage-Bond-Xp-Per-Minute", Codec.DOUBLE),
+                    (config, value) -> config.VoyageBondXpPerMinute = value, (config) -> config.VoyageBondXpPerMinute)
+            .add()
+            .append(new KeyedCodec<String>("Description-Voyage-Bond-Xp-Per-Minute", Codec.STRING),
+                    (config, value) -> config.VoyageXpDesc = value, (config) -> config.VoyageXpDesc)
+            .add()
+            .append(new KeyedCodec<Double>("Valentines-Bond-Multiplier", Codec.DOUBLE),
+                    (config, value) -> config.ValentinesBondMultiplier = value, (config) -> config.ValentinesBondMultiplier)
+            .add()
+            .append(new KeyedCodec<String>("Description-Valentines-Bond-Multiplier", Codec.STRING),
+                    (config, value) -> config.ValentinesMultiplierDesc = value, (config) -> config.ValentinesMultiplierDesc)
+            .add()
+            .append(new KeyedCodec<Double>("Treat-Share-Cooldown-Minutes", Codec.DOUBLE),
+                    (config, value) -> config.TreatShareCooldownMinutes = value, (config) -> config.TreatShareCooldownMinutes)
+            .add()
+            .append(new KeyedCodec<String>("Description-Treat-Share-Cooldown-Minutes", Codec.STRING),
+                    (config, value) -> config.TreatCooldownDesc = value, (config) -> config.TreatCooldownDesc)
+            .add()
             .build();
 
     private String Information = INFORMATION_DEFAULT;
@@ -1353,6 +1384,15 @@ public class MarriageConfig {
     private String EmoteDanceSound = "SFX_Stamina_Potion_Success";
     private String EmoteDanceSoundDesc = DESC_EMOTE_DANCE_SOUND;
 
+    private boolean InputActionsEnabled = true;
+    private String InputActionsDesc = DESC_INPUT_ACTIONS;
+    private double VoyageBondXpPerMinute = 3.0;
+    private String VoyageXpDesc = DESC_VOYAGE_XP;
+    private double ValentinesBondMultiplier = 1.5;
+    private String ValentinesMultiplierDesc = DESC_VALENTINES_MULTIPLIER;
+    private double TreatShareCooldownMinutes = 10.0;
+    private String TreatCooldownDesc = DESC_TREAT_COOLDOWN;
+
     public MarriageConfig(){}
 
     public boolean ifConfigUpdate(){
@@ -1493,6 +1533,10 @@ public class MarriageConfig {
         if(!EmoteHugSoundDesc.equals(DESC_EMOTE_HUG_SOUND)){ drifted = true; EmoteHugSoundDesc = DESC_EMOTE_HUG_SOUND; }
         if(!EmoteKissSoundDesc.equals(DESC_EMOTE_KISS_SOUND)){ drifted = true; EmoteKissSoundDesc = DESC_EMOTE_KISS_SOUND; }
         if(!EmoteDanceSoundDesc.equals(DESC_EMOTE_DANCE_SOUND)){ drifted = true; EmoteDanceSoundDesc = DESC_EMOTE_DANCE_SOUND; }
+        if(!InputActionsDesc.equals(DESC_INPUT_ACTIONS)){ drifted = true; InputActionsDesc = DESC_INPUT_ACTIONS; }
+        if(!VoyageXpDesc.equals(DESC_VOYAGE_XP)){ drifted = true; VoyageXpDesc = DESC_VOYAGE_XP; }
+        if(!ValentinesMultiplierDesc.equals(DESC_VALENTINES_MULTIPLIER)){ drifted = true; ValentinesMultiplierDesc = DESC_VALENTINES_MULTIPLIER; }
+        if(!TreatCooldownDesc.equals(DESC_TREAT_COOLDOWN)){ drifted = true; TreatCooldownDesc = DESC_TREAT_COOLDOWN; }
         return drifted;
     }
 
@@ -2354,5 +2398,49 @@ public class MarriageConfig {
             case DANCE -> this.EmoteDanceSound;
         };
         return id == null ? "" : id;
+    }
+
+    // === Update 8: hotkeys, voyage, valentine's, treats ===
+
+    public boolean ifInputActionsEnabled(){
+        return this.InputActionsEnabled;
+    }
+
+    public void setInputActionsEnabled(boolean enabled){
+        this.InputActionsEnabled = enabled;
+    }
+
+    /** 0 to 100; anything non-finite reads as 0 (off) so a bad edit can never corrupt saved bond XP. */
+    public double getVoyageBondXpPerMinute(){
+        return clampFinite(this.VoyageBondXpPerMinute, 0.0, 100.0, 0.0);
+    }
+
+    public void setVoyageBondXpPerMinute(double xp){
+        this.VoyageBondXpPerMinute = xp;
+    }
+
+    /** 1 to 10: below 1 would turn a festival into a penalty, 1 means off; non-finite reads as 1 (off). */
+    public double getValentinesBondMultiplier(){
+        return clampFinite(this.ValentinesBondMultiplier, 1.0, 10.0, 1.0);
+    }
+
+    public void setValentinesBondMultiplier(double multiplier){
+        this.ValentinesBondMultiplier = multiplier;
+    }
+
+    /** 0 to one week; non-finite reads as the 10-minute default. */
+    public double getTreatShareCooldownMinutes(){
+        return clampFinite(this.TreatShareCooldownMinutes, 0.0, 10_080.0, 10.0);
+    }
+
+    private static double clampFinite(double value, double min, double max, double fallback){
+        if(!Double.isFinite(value)){
+            return fallback;
+        }
+        return Math.max(min, Math.min(max, value));
+    }
+
+    public void setTreatShareCooldownMinutes(double minutes){
+        this.TreatShareCooldownMinutes = minutes;
     }
 }

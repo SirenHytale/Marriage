@@ -6,6 +6,7 @@ import com.hypixel.hytale.event.EventRegistration;
 import com.hypixel.hytale.logger.HytaleLogger;
 import com.hypixel.hytale.server.core.command.system.CommandRegistration;
 import com.hypixel.hytale.server.core.event.events.player.PlayerChatEvent;
+import com.hypixel.hytale.server.core.modules.interaction.interaction.config.Interaction;
 import com.hypixel.hytale.server.core.event.events.player.PlayerDisconnectEvent;
 import com.hypixel.hytale.server.core.event.events.player.PlayerReadyEvent;
 import com.hypixel.hytale.server.core.permissions.PermissionsModule;
@@ -18,6 +19,7 @@ import com.hypixel.hytale.server.core.util.Config;
 import plugin.siren.Commands.MarriageCmd;
 import plugin.siren.Commands.MarryCmd;
 import plugin.siren.Events.AllWorldsLoadedEventM;
+import plugin.siren.Events.Interactions.MarriageShareTreatInteraction;
 import plugin.siren.Events.PlayerChatEventM;
 import plugin.siren.Events.PlayerDisconnectEventM;
 import plugin.siren.Events.PlayerReadyEventM;
@@ -29,7 +31,11 @@ import plugin.siren.Systems.MarriagePvPSystem;
 import plugin.siren.Systems.MarriageRegenSystem;
 import plugin.siren.Systems.MarriageRespawnSystem;
 import plugin.siren.Systems.MarriageSettingsComponent;
+import plugin.siren.Utils.Bond.VoyageManager;
 import plugin.siren.Utils.HStats;
+import plugin.siren.Utils.Input.MarriageInputActions;
+import plugin.siren.Utils.TreatManager;
+import plugin.siren.Utils.ModScheduler;
 import plugin.siren.Utils.MarriageConfig;
 import plugin.siren.Utils.MarriageMarkers;
 import plugin.siren.Utils.MarriageUpdateChecker;
@@ -69,6 +75,9 @@ public class Marriage extends JavaPlugin {
         // Off the boot thread: HStats' constructor makes two blocking HTTP calls, and
         // nothing here keeps a reference to it. (Vendored file - license forbids editing it.)
         final String statsVersion = version;
+        // HStats schedules on ModScheduler before setup() runs; open it here too, or a reloaded plugin would find
+        // it still closed from the previous shutdown and drop the metrics timer silently.
+        ModScheduler.open();
         CompletableFuture.runAsync(() -> new HStats("650607f7-6c8a-4d52-ab81-f8ca3a9e9db2", statsVersion));
     }
 
@@ -76,6 +85,7 @@ public class Marriage extends JavaPlugin {
     protected void setup(){
         LOGGER.atInfo().log("===---==---==---== MARRIAGE ==---==---==---===");
         LOGGER.atInfo().log("Marriage has began to load.");
+        ModScheduler.open();
 
         MarriageManager.init(this.marriagesData);
 
@@ -171,14 +181,21 @@ public class Marriage extends JavaPlugin {
             LOGGER.atSevere().log("Failed to register Player Disconnect Event.");
         }
 
+        // Update 8: the treat step (data names it as an interaction type) and the partner hotkeys.
+        this.getCodecRegistry(Interaction.CODEC).register(MarriageShareTreatInteraction.ID,
+                MarriageShareTreatInteraction.class, MarriageShareTreatInteraction.CODEC);
+        LOGGER.atInfo().log("Registered MarriageShareTreat interaction.");
+
+        MarriageInputActions.register(this);
+
         MarriageUIDefaults.register();
         LOGGER.atInfo().log("Registered Marriage Menu pages.");
 
-        config.save();
+        // One save at the end: the engine writes every save of a file through the same ".tmp" on a thread pool,
+        // so two saves in a row could interleave and leave a corrupt Marriage.json on a fresh server.
         LOGGER.atInfo().log("Loaded config settings.");
         boolean configUpdated = config.get().ifConfigUpdate();
         if(configUpdated){
-            config.save();
             LOGGER.atInfo().log("Updated config to latest version.");
         }
 
@@ -188,8 +205,8 @@ public class Marriage extends JavaPlugin {
             PermissionsModule.get().addGroupPermission("hytale:Adventurer", Set.of("marriage"));
 
             config.get().setGrantedMenuPermission(true);
-            config.save();
         }
+        saveConfig().join();
 
         LOGGER.atInfo().log("Version " + version + " of Marriage has successfully loaded.");
 
@@ -215,6 +232,11 @@ public class Marriage extends JavaPlugin {
         LOGGER.atInfo().log("===---==---==---== MARRIAGE ==---==---==---===");
         LOGGER.atInfo().log("Marriage has began to shutdown.");
         LOGGER.atInfo().log("Saving any necessary data.");
+        // Last: drops the update-check and metrics timers so nothing calls into a plugin that is going away.
+        ModScheduler.shutdown();
+        VoyageManager.clear();
+        TreatManager.clear();
+        MarriageInputActions.clear();
         LOGGER.atInfo().log("Version " + version + " of Marriage has successfully shutdown.");
         LOGGER.atInfo().log("===---==---==---==---==---==---==---==---===");
     }
@@ -237,6 +259,19 @@ public class Marriage extends JavaPlugin {
 
     public static Config<MarriageConfig> getConfig(){
         return plugin.config;
+    }
+
+    private static CompletableFuture<Void> lastConfigSave = CompletableFuture.completedFuture(null);
+
+    /**
+     * Saves the config after any save still in flight. Always use this, never {@code getConfig().save()}: the
+     * engine's Config.save writes through one shared "{@code .tmp}" file with no lock, so overlapping saves can
+     * corrupt Marriage.json.
+     */
+    public static synchronized CompletableFuture<Void> saveConfig(){
+        Config<MarriageConfig> target = plugin.config;
+        lastConfigSave = lastConfigSave.handle((ignored, error) -> null).thenCompose(ignored -> target.save());
+        return lastConfigSave;
     }
 
     public static boolean ifDebug(){

@@ -60,7 +60,9 @@ public class LenientDoubleCodec implements Codec<Double> {
         }
 
         try{
-            return Double.parseDouble(trimmed);
+            double parsed = Double.parseDouble(trimmed);
+            // "NaN" and "Infinity" parse, but no config value means them; treat them like any other non-number.
+            return Double.isFinite(parsed) ? parsed : null;
         }catch(NumberFormatException notANumber){
             return null;
         }

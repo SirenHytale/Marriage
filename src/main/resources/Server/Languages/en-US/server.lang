@@ -266,6 +266,45 @@ items.MarriageLoveLetter.sealed.description = Sealed. Hold it and use /marry let
 items.MarriageWeddingDress.name = Wedding Dress
 items.MarriageWeddingDress.description = A white satin gown with lace sleeves, a pearl-edged sweetheart neckline and a blush sash. Made to be married in.
 
+# === Update 8: boat, aisle, treats, hotkeys ===
+
+items.Marriage_HoneymoonBoat.name = Honeymoon Boat
+items.Marriage_HoneymoonBoat.description = A white-painted rowboat trimmed in rose and gold. Two seats for two hearts, and the oars scatter petals on the water. Row together to deepen your bond.
+items.Marriage_AisleRunner.name = Petal Aisle Runner
+items.Marriage_AisleRunner.description = A white runner with a rose border. Lay it in a line for a wedding aisle: every step stirs up a puff of petals.
+items.Marriage_HeartChocolates.name = Heart Chocolates
+items.Marriage_HeartChocolates.description = A box of sweet heart-shaped chocolates. Eat them near your spouse and they get the same treat, and your bond grows.
+items.Marriage_RoseWine.name = Rose Wine
+items.Marriage_RoseWine.description = A bottle of blush wine with a petal in the glass. Drink it near your spouse and they share the toast, and your bond grows.
+marriage.tooltips.heartChocolates = <color is="#ffffff">Sweetheart Regen</color> ({durationClockStyle})
+marriage.tooltips.roseWine = <color is="#ffffff">Rosy Stamina Boost</color> ({durationClockStyle})
+marriage.input.disabled = Partner hotkeys are turned off on this server.
+marriage.input.menu.name = Marriage Menu
+marriage.input.menu.description = Opens the marriage menu, the same as /marriage. Unbound by default - choose a key here.
+marriage.input.teleport.name = Teleport to Partner
+marriage.input.teleport.description = Teleports you to your spouse, with the same checks and cooldown as /marry tp. Unbound by default - choose a key here.
+marriage.input.home.name = Travel to Shared Home
+marriage.input.home.description = Travels to your shared home, with the same checks and cooldown as /marry home. Unbound by default - choose a key here.
+marriage.input.kiss.name = Kiss Partner
+marriage.input.kiss.description = Gives your spouse a kiss, the same as the kiss emote. Unbound by default - choose a key here.
+marriage.input.hug.name = Hug Partner
+marriage.input.hug.description = Gives your spouse a hug, the same as the hug emote. Unbound by default - choose a key here.
+
+# === Update 8: shared treats, voyage, Valentine's Week, admin ===
+marriage.treat.sharedByYou = You shared your treat with {partnerUsername}.
+marriage.treat.sharedWithYou = {username} shared a treat with you.
+marriage.voyage.started = Honeymoon Voyage! Your bond grows with every minute you sail together.
+marriage.bond.valentines = Valentine's Week: bond XP gains are x{multiplier}.
+marriage.bond.valentines.greeting = Happy Valentine's Week! Bond XP is x{multiplier} until the 16th.
+customUI.marriage.marriageui.overview.info.valentinesLabel = Valentine's Week
+customUI.marriage.marriageui.overview.info.valentinesValue = x{multiplier} bond XP until February 16.
+customUI.marriage.adminui.section.update8 = Hotkeys, voyage and treats
+customUI.marriage.adminui.section.update8.hint = Partner hotkeys, the Honeymoon Boat voyage, Valentine's Week and shared treats.
+customUI.marriage.adminui.field.inputActionsEnabled = Partner hotkeys enabled
+customUI.marriage.adminui.field.voyageBondXpPerMinute = Voyage bond XP per minute
+customUI.marriage.adminui.field.valentinesBondMultiplier = Valentine's Week XP multiplier
+customUI.marriage.adminui.field.treatShareCooldownMinutes = Shared treat XP cooldown (minutes)
+
 # === updateChecker ===
 
 updateChecker.marriage.release.message = The Marriage Mod version is outdated, Marriage has released v{version}.
