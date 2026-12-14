@@ -1,3 +1,34 @@
+# Marriage v2.4.1 - Changelog (CurseForge)
+
+Paste the block below into the CurseForge "Changelog" field when uploading the v2.4.1 file.
+
+---
+
+## <span style="color: #b96ad9;"><strong>v2.4.1 - Ready for the Hytale 0.8.0 Release</strong></span>
+
+<span style="color: #eccafa;">A small fix release. Update 8 left pre-release and became the full <strong>Hytale 0.8.0</strong> release, and Marriage 2.4.0 stopped the release server from starting. 2.4.1 fixes that. Nothing else changes: your config and every marriage carry over untouched.</span>
+
+<span style="color: #843fa1;">===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===</span>
+
+### <span style="color: #b96ad9;"><strong>Fixed</strong></span>
+
+*   <span style="color: #eccafa;"><strong>The server would not start on the Hytale 0.8.0 release.</strong> The full release moved the vanilla boat model that the <strong>Honeymoon Boat</strong> is built on. 2.4.0 still pointed at the pre-release location, so the server reported <code>Asset validation FAILED</code> and shut down while booting.</span>
+*   <span style="color: #eccafa;">⛵ The <strong>Honeymoon Boat</strong> now uses the release boat model and rows with the release animations. Its wedding livery, rose glow and petal splashes are unchanged.</span>
+
+### <span style="color: #b96ad9;"><strong>Notes</strong></span>
+
+*   <span style="color: #eccafa;">Needs <strong>Hytale 0.8.0</strong>, the full Update 8 release. A server still on an 0.8.0 pre-release must update to 0.8.0 first: the pre-release does not have the boat model 2.4.1 uses. Update 7 servers stay on <strong>2.3.0</strong>.</span>
+*   <span style="color: #eccafa;">Replace the 2.4.0 jar with this one. Do not keep both in your mods folder.</span>
+
+<span style="color: #843fa1;">===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===</span>
+
+<span style="color: #eccafa;">You can support me by using my creator code <span style="color: #b96ad9;"><strong>SIREN</strong></span> at checkout.</span>
+
+<span style="color: #eccafa;">Marriage is free and will always stay free. If you would like to support its development, my store is at <strong><a href="https://sirenhytale.com/store/" rel="nofollow">https://sirenhytale.com/store/</a></strong>.</span>
+
+<span style="color: #843fa1;">===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===--===</span>
+
+
 # Marriage v2.4.0 - Changelog (CurseForge)
 
 Paste the block below into the CurseForge "Changelog" field when uploading the v2.4.0 file.

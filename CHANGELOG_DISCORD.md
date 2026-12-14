@@ -1,3 +1,32 @@
+# Marriage Discord Changelog - v2.4.1
+
+Discord chat markdown doesn't support inline colors (that's a CurseForge-only HTML trick), so this uses Discord's native heading/bullet formatting with single-asterisk emphasis. Copy-paste the block below directly into Discord.
+
+Before posting: replace `???????` in the link with the CurseForge file id once the file is uploaded.
+
+---
+
+## 💍 Marriage v2.4.1 - Ready for the Hytale 0.8.0 Release
+
+Update 8 is out of pre-release, and Marriage 2.4.0 stopped the full *Hytale 0.8.0* server from starting. 2.4.1 fixes that.
+
+🛠️ *Fix* - the release moved the vanilla boat the *Honeymoon Boat* is built on, so 2.4.0 failed asset validation and the server shut down while booting. The Honeymoon Boat now uses the release boat and its rowing animations, livery, glow and petals intact.
+
+🔧 *Compatibility*
+- Needs the full *Hytale 0.8.0* release. Still on an 0.8.0 pre-release? Update the server first. Update 7 servers stay on *v2.3.0*.
+- Replace the 2.4.0 jar with 2.4.1. Do not keep both.
+- Straight drop-in: your config and every marriage carry over.
+
+📜 Full changelog on CurseForge:
+<https://www.curseforge.com/hytale/mods/marriage/files/???????>
+
+💜 Marriage is free and always will be. If you'd like to support it, my store is at <https://sirenhytale.com/store/>
+
+@Marriage Changelog
+
+---
+
+
 # Marriage Discord Changelog - v2.4.0
 
 Discord chat markdown doesn't support inline colors (that's a CurseForge-only HTML trick), so this uses Discord's native heading/bullet formatting with single-asterisk emphasis. Copy-paste the block below directly into Discord as one message (1,592 characters, under the 2,000 cap). The full details are in `CHANGELOG.md`, which the message points to.

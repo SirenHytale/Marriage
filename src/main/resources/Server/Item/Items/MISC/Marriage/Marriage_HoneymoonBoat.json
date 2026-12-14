@@ -5,7 +5,7 @@
   },
   "Icon": "Icons/ItemsGenerated/Marriage_HoneymoonBoat.png",
   "Quality": "Rare",
-  "Model": "Items/Vehicles/Boat_Held.blockymodel",
+  "Model": "Items/Vehicles/Boat/Boat_Held.blockymodel",
   "Texture": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Held_Texture.png",
   "Categories": [
     "Furniture.Benches"
@@ -40,7 +40,7 @@
     "Material": "Solid",
     "DrawType": "Model",
     "Opacity": "Transparent",
-    "CustomModel": "Items/Vehicles/Boat.blockymodel",
+    "CustomModel": "Items/Vehicles/Boat/Boat.blockymodel",
     "CustomModelTexture": [
       {
         "Texture": "Items/Marriage/Vehicles/Marriage_HoneymoonBoat_Texture.png",

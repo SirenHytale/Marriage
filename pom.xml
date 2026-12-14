@@ -6,7 +6,7 @@
 
     <groupId>plugin.siren</groupId>
     <artifactId>Marriage</artifactId>
-    <version>2.4.0</version>
+    <version>2.4.1</version>
 
     <properties>
         <maven.compiler.source>25</maven.compiler.source>
@@ -28,14 +28,14 @@
                         </goals>
                         <configuration>
                             <target>
-                                <!-- The test server sits in the workspace; the client folder is under the user's home. While the mod
-                                     targets Hytale 0.8.0-pre, both platforms deploy to the pre-release patchline's Mods folder (moved
-                                     2026-12-09 for 2.4.0); switch both to UserData/Mods when 0.8.0 reaches the release patchline. -->
+                                <!-- The test server sits in the workspace; the client folder is under the user's home. The mod
+                                     targets Hytale 0.8.1 on the release patchline, so both platforms deploy to UserData/Mods (it was
+                                     the pre-release patchline's Mods folder from 2026-12-09 for 2.4.0 until 2026-12-13). -->
                                 <property name="marriage.serverMods"
                                           location="${project.basedir}/../.hytale-server/Server/mods"/>
                                 <condition property="marriage.userMods"
-                                           value="${user.home}/Library/Application Support/Hytale/data/pre-release/Mods"
-                                           else="${user.home}/AppData/Roaming/Hytale/data/pre-release/Mods">
+                                           value="${user.home}/Library/Application Support/Hytale/UserData/Mods"
+                                           else="${user.home}/AppData/Roaming/Hytale/UserData/Mods">
                                     <os family="mac"/>
                                 </condition>
 
@@ -93,7 +93,7 @@
         <dependency>
             <groupId>com.hypixel.hytale</groupId>
             <artifactId>Server</artifactId>
-            <version>0.8.0-pre.8</version>
+            <version>0.8.1</version>
         </dependency>
     </dependencies>
 
